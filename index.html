@@ -2,6 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="canonical" href="https://mammadmammadov.github.io/" />
+    <script>
+      // Forward existing portfolio bookmarks, including links to individual sections.
+      if (
+        location.hostname === 'mammadmammadov.github.io' &&
+        ['/Personal-Website', '/Personal-Website/', '/Personal-Website/index.html'].includes(location.pathname)
+      ) {
+        location.replace('https://mammadmammadov.github.io/' + location.search + location.hash);
+      }
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#080b10" />
     <title>Mammad Mammadov — AI Software Engineer</title>

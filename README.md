@@ -1,6 +1,8 @@
 # Mammad Mammadov · AI Software Engineer
 
-[View the live website](https://mammadmammadov.github.io/Personal-Website/)
+[View the live website](https://mammadmammadov.github.io/)
+
+**The portfolio has moved.** Publish future changes from [mammadmammadov/mammadmammadov.github.io](https://github.com/mammadmammadov/mammadmammadov.github.io). This repository keeps older links working. It forwards visitors to the main site and preserves section links and query strings. The instructions below describe this earlier version.
 
 A personal site about building and evaluating AI software, robot learning and data. The cover connects three universities on a globe. The project gallery and toolkit are interactive. The site uses native HTML, CSS, JavaScript modules, Canvas and SVG.
 
@@ -43,7 +45,7 @@ Choose an area, then a tool to see its illustration and a short example. A proje
 
 ## Deploy with GitHub Pages
 
-This repository publishes [the website](https://mammadmammadov.github.io/Personal-Website/) from the root of `main`. The site uses relative paths and runs without a server-side build. The local preview intentionally uses a slightly different repository name to check that paths are portable.
+This repository serves [the original address](https://mammadmammadov.github.io/Personal-Website/) from the root of `main`. The site uses relative paths and runs without a server-side build. The local preview intentionally uses a slightly different repository name to check that paths are portable.
 
 The [workflow](.github/workflows/pages.yml) tests and builds on pushes to `main` and on manual runs. It reads the Pages source so only one publisher runs.
 
