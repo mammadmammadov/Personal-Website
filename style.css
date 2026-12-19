@@ -570,13 +570,429 @@ summary::-webkit-details-marker {
   line-height: 1.65;
   text-wrap: pretty;
 }
+/* Education */
+.degrees article {
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.degree-info,
+.browse-courses,
+.course-meta,
+#course-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.degree-info {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 15px;
+  color: var(--ice);
+  margin-bottom: 7px;
+}
+.study-period {
+  font: 12px/1.6 var(--mono);
+  color: var(--mute);
+}
 .degrees h3 {
   text-wrap: balance;
+  line-height: 1.22;
 }
-.degrees summary span {
-  float: none;
+.distinctions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  color: var(--accent);
+  margin-top: 8px;
+  font-size: 14px;
+}
+.distinctions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.distinctions span::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  rotate: 45deg;
+  border: 1px solid currentColor;
+}
+.degrees article p {
+  margin-top: 6px;
+  line-height: 1.5;
+  font-size: 15px;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.browse-courses {
+  width: 100%;
+  padding: 0 15px;
+  margin-top: 15px;
+  min-height: 48px;
+  border: 1px solid #9ccaff38;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  background: #101822;
+}
+.browse-courses > span:first-child {
+  white-space: nowrap;
+}
+.course-strip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(2px, 0.35vw, 6px);
+  flex: 1;
+  min-width: 0;
+  max-width: min(55%, 268px);
+  margin-left: auto;
+}
+.course-strip span {
+  display: flex;
+  flex: var(--count) 1 0;
+  max-width: calc(var(--count) * 5px);
+  gap: 1px;
+}
+.course-strip i {
   display: block;
-  margin: 2px 0 12px;
+  background: var(--subject);
+  height: 15px;
+  opacity: 0.78;
+  border-radius: 1px;
+  flex: 1;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+.browse-courses .icon {
+  width: 18px;
+  color: var(--accent);
+  transition: translate 0.2s;
+}
+.browse-courses:is(:hover, :focus-visible) {
+  background: #16222f;
+  border-color: var(--ice);
+}
+.browse-courses:is(:hover, :focus-visible) .icon {
+  translate: 3px 0;
+}
+.browse-courses:is(:hover, :focus-visible) i {
+  transform: scaleY(1.35);
+  opacity: 1;
+}
+.browse-courses:is(:hover, :focus-visible) i:nth-child(even) {
+  transform: scaleY(0.8);
+}
+.degrees article:target {
+  border-color: var(--accent);
+}
+#courses {
+  --pad: clamp(18px, 3vw, 32px);
+  width: min(760px, 94vw);
+  background: #0e141d;
+  max-height: 92svh;
+}
+.course-dialog {
+  display: flex;
+  flex-direction: column;
+  height: min(780px, 90svh);
+  padding: var(--pad) var(--pad) 0;
+}
+.short-list .course-dialog {
+  height: min(630px, 90svh);
+}
+.course-header {
+  position: relative;
+  padding-right: 50px;
+}
+#course-period {
+  color: var(--accent);
+  margin-bottom: 7px;
+}
+#course-school {
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.12;
+}
+#courses .close {
+  right: 0;
+  top: 0;
+}
+.course-search {
+  display: flex;
+  gap: 10px;
+  margin-block: 23px 14px;
+}
+.course-search label,
+#course-year {
+  background: #090f16;
+  border: 1px solid #ffffff38;
+  color: var(--dim);
+  border-radius: 8px;
+  min-height: 46px;
+  padding: 0 12px;
+}
+.course-search label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.course-search label:focus-within {
+  border-color: var(--ice);
+}
+#course-query,
+#course-year {
+  font: inherit;
+}
+#course-year {
+  cursor: pointer;
+}
+#course-query {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  outline: none;
+  border: 0;
+  background: none;
+  color: var(--paper);
+}
+#course-query::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+#course-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#course-filters button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 30px;
+  border: 1px solid #ffffff2e;
+  color: var(--dim);
+  font-size: 14px;
+  min-height: 36px;
+}
+#course-filters button:not(:first-child)::before,
+#course-list li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--subject);
+  border-radius: 2px;
+}
+#course-filters button:is([aria-pressed='true'], :hover) {
+  border-color: var(--subject, var(--accent));
+  color: var(--paper);
+}
+#course-filters button[aria-pressed='true'] {
+  background: #ffffff0f;
+  color: var(--subject, var(--accent));
+}
+.course-meta {
+  min-height: 48px;
+  margin-top: 6px;
+  color: var(--mute);
+  border-bottom: 1px solid var(--line);
+}
+#course-reset {
+  font-size: 14px;
+  color: var(--accent);
+  min-height: 40px;
+}
+#course-reset:hover {
+  text-decoration: underline;
+}
+.course-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #465568 transparent;
+  padding-bottom: 18px;
+  min-height: 110px;
+}
+.course-scroll:focus-visible {
+  outline-offset: -2px;
+}
+#course-list {
+  padding: 0;
+  list-style: none;
+}
+#course-list li {
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 11px 14px 11px 2px;
+}
+#course-list li + li {
+  border-top: 1px solid #ffffff14;
+}
+#course-list li::before {
+  width: 3px;
+  height: 30px;
+}
+#course-list li > span {
+  flex: 1;
+}
+.course-category {
+  display: block;
+  font-size: 13px;
+  margin-top: 3px;
+  color: var(--mute);
+}
+#course-list small {
+  font: 12px/1.5 var(--mono);
+  color: var(--dim);
+  white-space: nowrap;
+}
+.no-courses {
+  text-align: center;
+  color: var(--dim);
+  padding: 30px 0;
+}
+@media (max-width: 680px) {
+  .degree-info {
+    font-size: 14px;
+  }
+  .study-period {
+    font-size: 11px;
+  }
+  .degrees article p {
+    font-size: 14px;
+  }
+  .distinctions {
+    font-size: 13px;
+    gap: 4px 14px;
+  }
+  .browse-courses {
+    gap: 10px;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .course-strip span {
+    max-width: calc(var(--count) * 4px);
+  }
+  .course-strip i {
+    height: 13px;
+  }
+  #course-period,
+  #course-count {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  #course-filters {
+    gap: 6px;
+  }
+  #course-filters button {
+    font-size: 13px;
+    gap: 6px;
+    min-height: 35px;
+    padding: 5px 10px;
+  }
+  #course-list li {
+    font-size: 15px;
+    gap: 10px;
+    padding: 12px 2px;
+  }
+  #course-list small {
+    font-size: 11px;
+    white-space: normal;
+    text-align: right;
+    max-width: 8ch;
+  }
+  #course-list li::before {
+    height: 26px;
+  }
+  .course-search {
+    margin: 16px 0 12px;
+    gap: 6px;
+  }
+  .course-search label {
+    padding: 0 9px;
+    gap: 7px;
+  }
+  .course-search .icon {
+    width: 16px;
+  }
+  #course-year {
+    padding-inline: 6px;
+  }
+  .course-meta {
+    margin-top: 3px;
+    min-height: 42px;
+  }
+}
+@media (max-width: 374px) {
+  #courses {
+    --pad: 14px;
+  }
+  .course-search .icon {
+    display: none;
+  }
+  #course-year {
+    font-size: 14px;
+  }
+  .course-strip {
+    gap: 2px;
+  }
+  .course-strip span {
+    gap: 0.6px;
+  }
+  .browse-courses {
+    gap: 7px;
+    padding-inline: 9px;
+  }
+}
+@media (max-height: 560px) {
+  #courses .course-dialog {
+    height: auto;
+    padding-top: 0;
+  }
+  .course-scroll {
+    overflow: visible;
+  }
+  .course-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    background: #0e141d;
+  }
+  #course-period {
+    display: none;
+  }
+  #course-school {
+    font-size: 22px;
+  }
+  #courses .close {
+    top: 8px;
+  }
+  .course-search {
+    margin: 3px 0 10px;
+  }
+  #course-filters {
+    gap: 5px;
+  }
+  #course-filters button {
+    padding: 5px 9px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .course-meta {
+    min-height: 40px;
+    margin-top: 2px;
+  }
 }
 .awards h3 {
   margin: 32px 0 20px;
@@ -1686,9 +2102,6 @@ footer {
 }
 .fig-caption:hover {
   color: var(--accent);
-}
-.degrees details:target {
-  border-color: var(--accent);
 }
 #journey:has(#experience:not([hidden])) .service {
   display: none;

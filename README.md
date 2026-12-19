@@ -24,10 +24,14 @@ npm run preview
 
 Open [the production preview](http://127.0.0.1:4174/Personal_Website/). It deliberately uses a repository subpath. Set the `PORT` environment variable to change either server's port.
 
-- Tests cover local references, university destinations, globe assets, required project fields, skill search, unique artwork and links from tools to case studies.
+- Tests cover local references, university destinations, globe assets, course filtering, required project fields, skill search, unique artwork and links from tools to case studies.
 - The build replaces the generated `dist/` directory. Keep source files outside it. Only `index.html`, `style.css`, `js/` and `assets/` are copied.
 - The site uses document-relative paths, native fragment links and no client-side router. It works at a domain root or under a repository name without changing a base URL.
 - Run the test and build commands after changes. On the preview, check university selection, the linked education entries, menu navigation, project dialogs and Escape, skill groups and contact links. Check a phone width, a desktop width, the keyboard and reduced motion.
+
+## Browse courses
+
+Open **Journey → Education** and select a university’s **Browse courses** button. Each coloured mark represents one course and matches a subject filter. Combine a subject with search or select an academic year for ADA. **Reset filters** restores the full list. Escape closes the dialog. Selecting a university on the globe takes you to its entry in Education.
 
 ## Explore the Toolkit
 
@@ -53,6 +57,8 @@ To host a copy, push the source including `.github/` to your repository, enable 
 | Change | Edit |
 | --- | --- |
 | Name, introduction, navigation, experience dates, degrees, awards, service, email and profiles | `index.html`. Keep the service dates in the Journey summary and Experience entry in sync. Update both the text and destination of the email link. The copy control reads the visible address. |
+| Course lists | Edit `coursework` in `js/courses.js`. Each entry has a subject key, course title and optional term such as `Fall 2024`. Keep exchange courses under the host institution only. The subject labels are editorial groupings for navigation. Counts and academic years update automatically. |
+| Course browser | The degree entries in `index.html` have IDs matching the keys in `coursework`. The controls, results and filters are in `js/course-browser.js`. Keep academic records, marks and personal identifiers out of the repository. |
 | Case studies | `projects` in `js/content.js`. Each object supplies title, discipline, diagram key, question, method, result and tools. Use an existing public repository name in `repo` or omit it to hide the source button. |
 | Skills | Edit `families` in `js/content.js`. Each area has a name, icon and list of tools. Give each tool a name, a note and a unique `art` key. Add optional search aliases in `keywords`. Only set `project` to the matching case study’s key (its `art` value) when the connection is documented. |
 | Toolkit interactions | `js/toolkit.js` controls the icons, search, keyboard shortcuts, mobile controls and SVG paths. |

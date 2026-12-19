@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
+import { academicYear, coursework, filterCourses, subjects } from '../js/courses.js';
 import { searchTools } from '../js/toolkit.js';
 import { families, projects } from '../js/content.js';
 test('Internal links resolve and asset references stay relative', async () => {
@@ -84,4 +85,45 @@ test('Toolkit search supports aliases, topics, combined terms and empty results'
   ]);
   assert.deepEqual(results('no such tool'), []);
   assert.equal(results('').length, families.flatMap((group) => group.tools).length);
+});
+
+test('Each course belongs to one university and has only a subject, title and optional term', async () => {
+  const html = await readFile('index.html', 'utf8');
+  const names = new Set();
+  for (const [school, rows] of Object.entries(coursework)) {
+    assert.ok(html.includes('<article id="' + school + '"'));
+    assert.ok(rows.length);
+    for (const row of rows) {
+      const [subject, title, term] = row;
+      assert.ok(Object.hasOwn(subjects, subject), subject);
+      assert.equal(row.length, term ? 3 : 2);
+      assert.ok(title);
+      assert.doesNotMatch(title, /EAPP|Listening and Speaking|Reading and Writing|Language Use/i);
+      if (term) assert.match(term, /^(Spring|Fall) 20\d{2}$/);
+      assert.ok(!names.has(title), 'Repeated title: ' + title);
+      names.add(title);
+    }
+  }
+  assert.deepEqual(Object.keys(coursework).sort(), ['baku', 'edinburgh', 'istanbul']);
+  assert.equal(coursework.istanbul.length, 5);
+  for (const [, title] of coursework.istanbul) {
+    assert.ok(!coursework.baku.some(([, name]) => name === title));
+  }
+});
+
+test('Course filters combine academic year, subject and title search', () => {
+  assert.equal(academicYear('Fall 2023'), '2023–24');
+  assert.equal(academicYear('Spring 2024'), '2023–24');
+  const courses = filterCourses(coursework.baku, {
+    subject: 'computing',
+    query: 'structures and ALGORITHMS',
+    year: '2023–24',
+  });
+  assert.deepEqual(
+    courses.map(([, title]) => title),
+    ['Data Structures & Algorithms'],
+  );
+  assert.equal(filterCourses(coursework.baku, { subject: 'ai', year: '2021–22' }).length, 0);
+  assert.equal(filterCourses(coursework.edinburgh, { query: 'reinforcement' }).length, 1);
+  assert.deepEqual(filterCourses(coursework.istanbul), coursework.istanbul);
 });

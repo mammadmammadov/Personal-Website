@@ -212,43 +212,74 @@
               <button aria-pressed="false" aria-controls="recognition">Recognition</button>
             </div>
             <div class="entries degrees" id="education">
-              <details open id="edinburgh">
-                <summary>
-                  <span>Sep 2025 — Nov 2026</span>
-                  <h3>MSc Operational Research with Data Science</h3>
-                  University of Edinburgh · Distinction
-                </summary>
-                <p>
-                  The State Programme Scholarship of the Republic of Azerbaijan fully funded my studies.
-                  My courses included machine learning in Python, reinforcement learning, simulation,
-                  optimisation and statistics. I completed my dissertation with ZEEFLEET.
-                </p>
-              </details>
-              <details open id="baku">
-                <summary>
-                  <span>Sep 2020 — Jun 2025</span>
-                  <h3>BSc Information Technology</h3>
-                  ADA University · Distinction
-                </summary>
-                <p>
-                  My coursework included physics, calculus, discrete structures and competitive
-                  programming. I received a full first-year scholarship and made the Rector’s List of
-                  Honour twice and the Dean’s List of Distinction four times.
-                </p>
-              </details>
-              <details open id="istanbul">
-                <summary>
-                  <span>Jan — May 2023</span>
-                  <h3>Erasmus+ exchange</h3>
-                  Kadir Has University · Istanbul
-                </summary>
-                <p>
-                  On an Erasmus+ scholarship, I spent a semester in Türkiye. A group statistics project
-                  gave me the chance to investigate how sample size affects estimates and confidence
-                  intervals.
-                </p>
-              </details>
+              <article id="edinburgh" aria-labelledby="msc">
+                <div class="degree-info">
+                  <span class="school">University of Edinburgh</span>
+                  <span class="study-period">2025 – 2026</span>
+                </div>
+                <h3 id="msc">MSc Operational Research with Data Science</h3>
+                <div class="distinctions"><span>With Distinction</span></div>
+                <p>Full funding through the State Programme Scholarship of the Republic of Azerbaijan</p>
+              </article>
+              <article id="baku" aria-labelledby="bsc">
+                <div class="degree-info">
+                  <span class="school">ADA University</span>
+                  <span class="study-period">2020 – 2025</span>
+                </div>
+                <h3 id="bsc">BSc Information Technology</h3>
+                <div class="distinctions">
+                  <span>Magna Cum Laude</span>
+                  <span>Rector’s List of Honour ×2</span>
+                  <span>Dean’s List of Distinction ×4</span>
+                </div>
+                <p>Full first-year scholarship</p>
+              </article>
+              <article id="istanbul" aria-labelledby="exchange">
+                <div class="degree-info">
+                  <span class="school">Kadir Has University</span>
+                  <span class="study-period">Spring 2023</span>
+                </div>
+                <h3 id="exchange">Erasmus+ exchange</h3>
+                <p>Erasmus+ scholarship</p>
+              </article>
             </div>
+            <dialog id="courses" aria-labelledby="course-school">
+              <div class="course-dialog">
+                <div class="course-header">
+                  <div class="kicker" id="course-period"></div>
+                  <h3 id="course-school"></h3>
+                  <button class="close round" aria-label="Close courses" autofocus>
+                    <span class="cross" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="course-search">
+                  <label>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="10" cy="10" r="7" />
+                      <path d="m15 15 6 6" />
+                    </svg>
+                    <input
+                      id="course-query"
+                      type="search"
+                      placeholder="Search courses"
+                      aria-label="Search courses"
+                      autocomplete="off"
+                      spellcheck="false"
+                    />
+                  </label>
+                  <select id="course-year" aria-label="Academic year"></select>
+                </div>
+                <div id="course-filters" role="group" aria-label="Filter by subject"></div>
+                <div class="course-meta">
+                  <span class="kicker" id="course-count" role="status" aria-atomic="true"></span>
+                  <button id="course-reset" hidden>Reset filters</button>
+                </div>
+                <div class="course-scroll" role="region" tabindex="0" aria-label="Course results">
+                  <ul id="course-list"></ul>
+                  <p class="no-courses" hidden>No courses match these filters.</p>
+                </div>
+              </div>
+            </dialog>
             <div id="experience" class="entries" hidden>
               <div class="role-entry">
                 <span>Jan 2027 – Dec 2028</span>

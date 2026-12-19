@@ -1,11 +1,13 @@
 import { starField, observatory } from './sky.js';
 
+import { setupCourses } from './course-browser.js';
 import { setupToolkit } from './toolkit.js';
 import { projects } from './content.js';
 import { illustrate } from './diagrams.js';
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.stars').forEach(starField);
+setupCourses();
 observatory(motion);
 
 const mast = document.querySelector('.mast');

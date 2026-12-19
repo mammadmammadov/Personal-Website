@@ -48,11 +48,10 @@ export function observatory(motion) {
   }
   function education(hash) {
     const item = document.getElementById(hash.slice(1));
-    if (!item || !item.closest('#education details')) return;
+    if (!item?.matches('#education > article')) return;
     select(schools.findIndex((button) => button.dataset.degree === item.id));
     document.querySelector('[aria-controls="education"]').click();
-    item.open = true;
-    item.querySelector('summary').focus({ preventScroll: true });
+    item.querySelector('.browse-courses').focus({ preventScroll: true });
     item.scrollIntoView({ block: 'center' });
   }
   schools.forEach((b, i) => (b.onclick = () => select(i)));
